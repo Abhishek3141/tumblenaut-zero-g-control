@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tumblenaut Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Tumblenaut Zero G Control</h1>
+
+            <div class="header-controls">
+                <!-- Experiment Controls -->
+                <div class="experiment-panel">
+                    <span id="timer-display" class="timer">00:00</span>
+                    <button id="start-exp-btn" onclick="startExperiment()">Start Exp</button>
+                    <button id="stop-exp-btn" onclick="stopExperiment()" disabled>Stop</button>
+                    <a id="export-btn" class="export-btn disabled" href="/api/experiment/export" target="_blank">Export
+                        CSV</a>
+                </div>
+
+                <div class="connection-panel">
+                    <select id="port-select">
+                        <option value="" disabled selected>Select Serial Port...</option>
+                    </select>
+                    <button id="connect-btn" onclick="connectSerial()">Connect</button>
+                    <div id="status-indicator" class="status-disconnected"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="motor-grid">
+            {% for motor in motors %}
+            <div class="motor-card" id="motor-{{ motor.id }}">
+                <div class="motor-header">
+                    <h2>{{ motor.name }}</h2>
+                    <span class="motor-type">{{ motor.type }}</span>
+                </div>
+
+                <div class="control-group">
+                    <button id="toggle-btn-{{ motor.id }}" class="big-toggle-btn"
+                        onclick="toggleMotor({{ motor.id }})">OFF</button>
+                    <span class="status-text" id="status-text-{{ motor.id }}">OFF</span>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        <div class="ticks-track">
+                            <!-- Ticks with Labels above -->
+                            <div class="tick-group"><span class="tick-label">0</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">25</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">50</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">75</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">100</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">125</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">150</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">175</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">200</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">225</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group"><span class="tick-label">250</span>
+                                <div class="tick"></div>
+                            </div>
+                            <div class="tick-group last"><span class="tick-label">255</span>
+                                <div class="tick"></div>
+                            </div>
+                        </div>
+                        <input type="range" min="0" max="255" step="25" value="0" class="motor-slider"
+                            id="slider-{{ motor.id }}" oninput="updateMotor({{ motor.id }})" disabled>
+                    </div>
+                    <div class="value-display"><span id="val-{{ motor.id }}">0</span></div>
+                </div>
+
+                <button id="send-btn-{{ motor.id }}" class="big-send-btn" onclick="commitMotor({{ motor.id }})"
+                    disabled>SEND</button>
+            </div>
+            {% endfor %}
+        </main>
+
+        <div class="serial-monitor-container">
+            <button id="toggle-monitor-btn" onclick="toggleMonitor()">Hide Serial Log</button>
+            <div id="serial-log" class="serial-log"></div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

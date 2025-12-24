@@ -1,0 +1,535 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent-color: #00bcd4;
+    /* Cyan - easy on eyes */
+    --accent-hover: #00acc1;
+    --danger-color: #cf6679;
+    --success-color: #00e676;
+    --slider-track: #333;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    /* Prevent scrolling for app-like feel on iPad */
+    user-select: none;
+    /* Prevent text selection */
+}
+
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Header Layout */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+/* Header Controls */
+.header-controls {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.experiment-panel {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #252525;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.timer {
+    font-family: monospace;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.experiment-panel button,
+.export-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+#start-exp-btn {
+    background: var(--success-color);
+    color: #000;
+}
+
+#stop-exp-btn {
+    background: var(--danger-color);
+    color: #fff;
+}
+
+#stop-exp-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.export-btn {
+    background: var(--accent-color);
+    color: #000;
+}
+
+.export-btn.disabled {
+    background: #444;
+    color: #777;
+    pointer-events: none;
+}
+
+
+/* Slider Wrapper for Ticks */
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 40px 0 20px 0;
+    /* More top margin for labels */
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.ticks-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    /* Align with thumb center */
+    pointer-events: none;
+    z-index: 1;
+    /* Ticks need to be behind or interleave properly */
+}
+
+/* Tick Group: Label + Tick */
+.tick-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 2px;
+    /* Anchor point */
+    overflow: visible;
+}
+
+.tick {
+    width: 2px;
+    height: 15px;
+    background-color: #666;
+    margin-top: 5px;
+}
+
+.tick-label {
+    position: absolute;
+    top: -25px;
+    /* Move above the tick */
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: bold;
+    width: 40px;
+    /* Width to prevent wrapping */
+    text-align: center;
+    margin-left: -1px;
+    /* Center alignment adjustment */
+}
+
+.motor-slider {
+    position: relative;
+    z-index: 10;
+    /* Thumb on top */
+    background: transparent;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 40px;
+    outline: none;
+    border-radius: 20px;
+    touch-action: none !important;
+    margin: 0;
+}
+
+/* Track */
+.motor-slider::-webkit-slider-runnable-track {
+    background: var(--slider-track);
+    height: 40px;
+    border-radius: 20px;
+    /* Ensure track doesn't hide ticks if we rely on transparency, but ticks are behind via absolute */
+}
+
+/* Thumb */
+.motor-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 60px;
+    background: var(--text-main);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    border: 4px solid var(--accent-color);
+    /* Centering: Track is 40px, Thumb is 60px. */
+    /* top = (40 - 60) / 2 = -10 */
+    margin-top: -10px;
+}
+
+
+h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.connection-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+select {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid #333;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+button {
+    background: var(--accent-color);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#status-indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.status-connected {
+    background-color: var(--success-color);
+    box-shadow: 0 0 10px var(--success-color);
+}
+
+.status-disconnected {
+    background-color: var(--danger-color);
+}
+
+/* Motor Grid */
+.motor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.motor-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.motor-header h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.motor-type {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* Big Toggle Button */
+.big-toggle-btn {
+    width: 150px;
+    /* 50% bigger than approx 80-100px */
+    height: 150px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border-radius: 50%;
+    /* Round */
+    border: none;
+    background-color: #333;
+    color: #666;
+    box-shadow: 0 5px 0 #111;
+    transition: all 0.1s;
+    cursor: pointer;
+    text-transform: uppercase;
+
+    /* Centering */
+    display: block;
+    margin: 20px auto;
+}
+
+.big-toggle-btn:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+.big-toggle-btn.btn-on {
+    background-color: var(--success-color);
+    color: #000;
+    box-shadow: 0 5px 0 #00b359;
+}
+
+.big-toggle-btn.btn-off {
+    background-color: var(--danger-color);
+    color: #fff;
+    box-shadow: 0 5px 0 #a84457;
+}
+
+.status-text {
+    display: none;
+    /* Hidden as button text shows status */
+}
+
+/* Large Range Slider - Touch Fix */
+.slider-container {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.motor-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 40px;
+    /* Larger touch target */
+    background: var(--slider-track);
+    outline: none;
+    border-radius: 20px;
+    margin: 20px 0;
+    touch-action: none !important;
+    /* CRITICAL: Prevents iPad gestures (swipe back) */
+}
+
+.motor-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 60px;
+    background: var(--text-main);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    border: 4px solid var(--accent-color);
+}
+
+.motor-slider:disabled {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+.value-display {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    font-family: monospace;
+}
+
+/* Serial Monitor */
+.serial-monitor-container {
+    margin-top: 20px;
+    padding: 10px;
+    border-top: 1px solid #333;
+}
+
+#toggle-monitor-btn {
+    width: 100%;
+    background: #333;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.serial-log {
+    background: #000;
+    font-family: 'Courier New', monospace;
+    color: #0f0;
+    padding: 10px;
+    height: 200px;
+    /* Slightly taller */
+    overflow-y: auto;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    /* Bigger font */
+    border: 1px solid #333;
+}
+
+.serial-log.hidden {
+    display: none;
+}
+
+.log-entry {
+    margin: 2px 0;
+    border-bottom: 1px solid #111;
+}
+
+.log-time {
+    color: #555;
+    margin-right: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .motor-grid {
+        grid-template-columns: 1fr;
+        /* Stack vertically on small screens */
+        overflow-y: auto;
+        /* Allow scrolling if stacked */
+        padding-bottom: 50px;
+    }
+
+    body {
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Slider Wrapper for Ticks */
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.ticks-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    /* Align with thumb center (thumb width/2) */
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tick {
+    width: 2px;
+    height: 15px;
+    background-color: #666;
+    z-index: 1;
+}
+
+.motor-slider {
+    position: relative;
+    z-index: 2;
+    /* Thumb needs to be on top */
+    background: transparent;
+    /* Transparent so ticks show through if we wanted, but here we place ticks behind or use track styling */
+    /* We need to re-style the track to be visible but allow ticks */
+    margin: 0;
+    padding: 0;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 40px;
+    outline: none;
+    border-radius: 20px;
+    touch-action: none !important;
+}
+
+/* We need to override the track background behavior */
+.motor-slider::-webkit-slider-runnable-track {
+    background: var(--slider-track);
+    height: 40px;
+    border-radius: 20px;
+}
+
+/* Adjust thumb to cover track */
+.motor-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 60px;
+    background: var(--text-main);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    border: 4px solid var(--accent-color);
+    margin-top: 0;
+    /* height 40 vs 40 */
+}
+
+/* Slider Labels */
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 5px;
+    pointer-events: none;
+}
+
+/* Big Send Button */
+.big-send-btn {
+    width: 100%;
+    height: 80px;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 15px;
+    border: none;
+    background-color: var(--accent-color);
+    color: #000;
+    margin-top: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0097a7;
+    transition: all 0.1s;
+}
+
+.big-send-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #0097a7;
+}
+
+.big-send-btn:disabled {
+    background-color: #333;
+    color: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
